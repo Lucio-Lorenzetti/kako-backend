@@ -11,14 +11,16 @@ class Precio extends Model
         'precio',
         'sena',
         'requiere_4_jugadores',
+        'habilitada',
     ];
 
     protected $casts = [
         'requiere_4_jugadores' => 'boolean',
+        'habilitada' => 'boolean',
     ];
 
     public static function paraCancha(string $cancha): self
     {
-        return static::firstOrCreate(['cancha' => $cancha], ['precio' => 0, 'sena' => 0]);
+        return static::firstOrCreate(['cancha' => $cancha], ['precio' => 0, 'sena' => 0, 'habilitada' => true]);
     }
 }

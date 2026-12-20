@@ -17,7 +17,13 @@ class Turno extends Model
         'reservado_manualmente',
         'precio',
         'sena',
-        'cancha'
+        'cancha',
+        'retenido_hasta',
+        'retenido_por',
+    ];
+
+    protected $casts = [
+        'retenido_hasta' => 'datetime',
     ];
 
     public function reservas()

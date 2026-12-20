@@ -157,6 +157,21 @@ class ReservaController extends Controller
         return response()->json($reservas);
     }
 
+    // Estado de un pago: confirmado si el webhook ya creó la reserva de este usuario
+    public function estadoPago($paymentId)
+    {
+        $reserva = Reserva::with('turno')
+            ->where('referencia_pago', $paymentId)
+            ->where('user_id', auth()->id())
+            ->first();
+
+        if (!$reserva) {
+            return response()->json(['estado' => 'pendiente'], 200);
+        }
+
+        return response()->json(['estado' => 'confirmado', 'reserva' => $reserva], 200);
+    }
+
     public function ultimaReservaUsuario(Request $request)
     {
         $user = auth()->user();

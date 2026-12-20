@@ -19,7 +19,6 @@ Route::post('/register', [\App\Http\Controllers\AuthController::class, 'register
 Route::post('/login', [\App\Http\Controllers\AuthController::class, 'login']);
 Route::post('/auth/google', [\App\Http\Controllers\AuthController::class, 'loginWithGoogle']);
 Route::post('/mercadopago/webhook', [MercadoPagoController::class, 'handleWebhook']);
-Route::post('/mercadopago/preference-debug', [MercadoPagoController::class, 'crearPreferencia']);
 
 // -----------------------------
 // RUTAS USUARIOS AUTENTICADOS
@@ -31,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reservas/{id}', [ReservaController::class, 'show']);        
     Route::delete('/reservas/{id}', [ReservaController::class, 'cancelar']); 
     Route::get('/reservas/mias', [ReservaController::class, 'mias']);     
+    Route::get('/pagos/{paymentId}', [ReservaController::class, 'estadoPago']);
     Route::post('/mercadopago/preference', [MercadoPagoController::class, 'crearPreferencia']);
     Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'logout']);
     Route::put('/me/password', [\App\Http\Controllers\AuthController::class, 'changePassword']);
@@ -53,6 +53,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\IsAdmin::class])
         Route::post('/turnos/{id}/adelantar', [TurnoAdminController::class, 'adelantarTurnos']);
         Route::get('precios', [TurnoAdminController::class, 'precios']);
         Route::put('/turnos/precio/{cancha}', [TurnoAdminController::class, 'updatePrecioPorCancha']);
+        Route::put('canchas/{cancha}/habilitada', [TurnoAdminController::class, 'updateHabilitada']);
         Route::put('reservas/{id}/liberar', [ReservaAdminController::class, 'liberar']);         
         Route::get('estadisticas/uso-sistema', [\App\Http\Controllers\Admin\EstadisticasController::class, 'usoSistema']);
         Route::get('usuarios', [UserController::class, 'index']);

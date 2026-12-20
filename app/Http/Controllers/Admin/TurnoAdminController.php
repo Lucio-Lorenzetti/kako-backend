@@ -228,12 +228,32 @@ class TurnoAdminController extends Controller
             'interior'      => $interior->precio,
             'sena_interior' => $interior->sena,
             'requiere_4_jugadores_interior' => $interior->requiere_4_jugadores,
+            'habilitada_interior' => $interior->habilitada,
             'exterior'      => $exterior->precio,
             'sena_exterior' => $exterior->sena,
             'requiere_4_jugadores_exterior' => $exterior->requiere_4_jugadores,
+            'habilitada_exterior' => $exterior->habilitada,
         ]);
     }
 
+    // Habilitar o deshabilitar una cancha (si está deshabilitada no muestra turnos ni acepta pagos)
+    public function updateHabilitada(Request $request, $cancha)
+    {
+        $request->validate([
+            'habilitada' => 'required|boolean',
+        ]);
+
+        if (!in_array($cancha, ['Interior', 'Exterior'])) {
+            return response()->json(['error' => 'Cancha inválida'], 422);
+        }
+
+        $precio = Precio::updateOrCreate(
+            ['cancha' => $cancha],
+            ['habilitada' => $request->boolean('habilitada')]
+        );
+
+        return response()->json(['habilitada' => (bool) $precio->habilitada], 200);
+    }
 
     //Actualizar Precio
     public function updatePrecioPorCancha(Request $request, $cancha)
